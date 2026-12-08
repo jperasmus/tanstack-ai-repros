@@ -6,4 +6,4 @@ A `ChatClient` that follows a run through `subscribe()` stays `streaming` after 
 
 Run it: `pnpm test subscribed-client-stays-streaming-after-pause`
 
-Issue: ISSUE_LINK
+Issue: https://github.com/TanStack/ai/issues/2388

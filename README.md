@@ -17,7 +17,7 @@ pnpm test <folder>             # one, for example: pnpm test resolve-drops-model
 | Folder | Issue title | Issue |
 | --- | --- | --- |
 | [stale-admission-runs-input-twice](./stale-admission-runs-input-twice) | ai-harness: a host whose copy of the log is behind runs an input id the log already has | [#2387](https://github.com/TanStack/ai/issues/2387) |
-| [subscribed-client-stays-streaming-after-pause](./subscribed-client-stays-streaming-after-pause) | ai/ai-client: a subscribed ChatClient stays streaming after a run that pauses on an interrupt | ISSUE_LINK |
+| [subscribed-client-stays-streaming-after-pause](./subscribed-client-stays-streaming-after-pause) | ai/ai-client: a subscribed ChatClient stays streaming after a run that pauses on an interrupt | [#2388](https://github.com/TanStack/ai/issues/2388) |
 | [compose-strategies-skips-forced-compaction](./compose-strategies-skips-forced-compaction) | ai-compaction: composeStrategies does nothing on the overflow retry, compactNext and background summaries | ISSUE_LINK |
 | [offered-input-leaves-thread-running](./offered-input-leaves-thread-running) | ai-harness: host.events() reports a thread running for good after an input it offered ran on the owner | ISSUE_LINK |
 | [steer-reuses-finished-run-id](./steer-reuses-finished-run-id) | ai-harness: a late-join steer runs a second run under a run id that already finished, so ChatClient drops its interrupt | ISSUE_LINK |

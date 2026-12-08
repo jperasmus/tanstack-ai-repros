@@ -4,4 +4,4 @@ Two hosts share one log; host B, which has not heard of input `same` yet, append
 
 Run it: `pnpm test stale-admission-runs-input-twice`
 
-Issue: ISSUE_LINK
+Issue: https://github.com/TanStack/ai/issues/2387

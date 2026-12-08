@@ -16,7 +16,7 @@ pnpm test <folder>             # one, for example: pnpm test resolve-drops-model
 
 | Folder | Issue title | Issue |
 | --- | --- | --- |
-| [stale-admission-runs-input-twice](./stale-admission-runs-input-twice) | ai-harness: a host whose copy of the log is behind runs an input id the log already has | ISSUE_LINK |
+| [stale-admission-runs-input-twice](./stale-admission-runs-input-twice) | ai-harness: a host whose copy of the log is behind runs an input id the log already has | [#2387](https://github.com/TanStack/ai/issues/2387) |
 | [subscribed-client-stays-streaming-after-pause](./subscribed-client-stays-streaming-after-pause) | ai/ai-client: a subscribed ChatClient stays streaming after a run that pauses on an interrupt | ISSUE_LINK |
 | [compose-strategies-skips-forced-compaction](./compose-strategies-skips-forced-compaction) | ai-compaction: composeStrategies does nothing on the overflow retry, compactNext and background summaries | ISSUE_LINK |
 | [offered-input-leaves-thread-running](./offered-input-leaves-thread-running) | ai-harness: host.events() reports a thread running for good after an input it offered ran on the owner | ISSUE_LINK |

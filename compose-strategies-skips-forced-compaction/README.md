@@ -6,4 +6,4 @@ After a context overflow or `compactNext`, `evictOldest` alone compacts the next
 
 Run it: `pnpm test compose-strategies-skips-forced-compaction`
 
-Issue: ISSUE_LINK
+Issue: https://github.com/TanStack/ai/issues/2390

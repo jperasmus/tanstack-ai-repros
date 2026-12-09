@@ -4,24 +4,19 @@ import { createHarnessHost, defineHarness } from '@tanstack/ai-harness'
 import { createHarnessHandler } from '@tanstack/ai-harness/server'
 import { memoryPersistence } from '@tanstack/ai-persistence'
 import { fakeText } from '@tanstack/ai/testing'
-import { expect, test } from 'vitest'
 
-interface Frame {
-  cursor: string
-  event: StreamChunk
-}
+import { describe, expect, it } from 'vitest'
 
-/** The `events` route's frames from the start, up to and with `cursor`. */
-async function framesUpTo(
-  handler: (request: Request) => Promise<Response>,
-  cursor: string,
-) {
+type Handler = (request: Request) => Promise<Response>
+
+/** The `events` route's events from the start, up to and with `cursor`. */
+async function eventsUpTo(handler: Handler, cursor: string) {
   const response = await handler(
     new Request('http://harness.test/events?threadId=t-1'),
   )
   const reader = response.body!.getReader()
   const decoder = new TextDecoder()
-  const frames: Array<Frame> = []
+  const frames: Array<{ cursor: string; event: StreamChunk }> = []
   let buffer = ''
   while (frames.at(-1)?.cursor !== cursor) {
     const read = await reader.read()
@@ -45,11 +40,85 @@ async function framesUpTo(
   return frames.map((frame) => frame.event)
 }
 
-test('a turn that recovery gives up on ends its run and its operation', async () => {
-  const persistence = memoryPersistence()
-  const durability = { maxAttempts: 1 }
+/**
+ * The lifecycle of the turn in the feed up to the snapshot's cursor: its
+ * runs, its operations, and its input's settle, in order.
+ */
+async function lifecycle(handler: Handler) {
+  const snapshot = await (
+    await handler(new Request('http://harness.test/snapshot?threadId=t-1'))
+  ).json()
+  const events = await eventsUpTo(handler, snapshot.cursor)
+  const steps = events.flatMap((event): Array<string> => {
+    if (event.type === EventType.RUN_STARTED) return ['RUN_STARTED']
+    if (event.type === EventType.RUN_ERROR) return ['RUN_ERROR']
+    if (event.type === EventType.RUN_FINISHED) {
+      return [`RUN_FINISHED ${event.outcome?.type ?? 'final'}`]
+    }
+    if (event.type !== EventType.CUSTOM) return []
+    const value = event.value as Record<string, any>
+    if (event.name === 'harness.operation.started') {
+      return ['operation.started']
+    }
+    if (event.name === 'harness.operation.resumed') {
+      return ['operation.resumed']
+    }
+    if (event.name === 'harness.operation.finished') {
+      return [`operation.finished ${value.status}`]
+    }
+    if (event.name === 'harness.input.settled') {
+      return [
+        `input.settled ${value.outcome}${value.error?.code ? ` ${value.error.code}` : ''}`,
+      ]
+    }
+    return []
+  })
+  return { status: snapshot.status, steps }
+}
 
-  // The first host streams part of an answer, then stops for a deploy.
+function serve(
+  host: ReturnType<typeof createHarnessHost>,
+  adapter: ReturnType<typeof fakeText>,
+  maxAttempts: number,
+) {
+  const harness = defineHarness({
+    name: 'repro',
+    adapter,
+    durability: { maxAttempts },
+  })
+  const handler = createHarnessHandler({
+    host,
+    harness,
+    openAccess: { user: { id: 'user-1' } },
+  })
+  /** Resolves once input `go` settled. */
+  const settled = async () => {
+    const session = await host.open(harness, { threadId: 't-1' })
+    await session.settled({ inputId: 'go' })
+  }
+  return { harness, handler, settled }
+}
+
+async function prompt(handler: Handler) {
+  const receipt = await handler(
+    new Request('http://harness.test/control', {
+      method: 'POST',
+      body: JSON.stringify({
+        threadId: 't-1',
+        input: { op: 'prompt', message: 'Go.', inputId: 'go' },
+      }),
+    }),
+  )
+  expect(await receipt.json()).toMatchObject({ status: 'accepted' })
+}
+
+/**
+ * The first host streams part of an answer and stops, as for a deploy. The
+ * next host recovers the turn: with `maxAttempts: 1` it has no attempt left
+ * and recovery settles it, with `maxAttempts: 2` recovery runs it again.
+ */
+async function stopThenRecover(maxAttempts: number) {
+  const persistence = memoryPersistence()
   let markStreamed!: () => void
   const streamed = new Promise<void>((resolve) => (markStreamed = resolve))
   const stopped = fakeText()
@@ -69,71 +138,74 @@ test('a turn that recovery gives up on ends its run and its operation', async ()
   }
   stopped.setResponses([{ text: 'Here is the start' }])
   const first = createHarnessHost({ persistence })
-  const firstHarness = defineHarness({
-    name: 'repro',
-    adapter: stopped,
-    durability,
-  })
-  const firstHandler = createHarnessHandler({
-    host: first,
-    harness: firstHarness,
-    openAccess: { user: { id: 'user-1' } },
-  })
-  const receipt = await firstHandler(
-    new Request('http://harness.test/control', {
-      method: 'POST',
-      body: JSON.stringify({
-        threadId: 't-1',
-        input: { op: 'prompt', message: 'Go.', inputId: 'go' },
-      }),
-    }),
-  )
-  expect(await receipt.json()).toMatchObject({ status: 'accepted' })
+  await prompt(serve(first, stopped, maxAttempts).handler)
   await streamed
   await first.close({ recoverable: true })
 
-  // The next host finds the turn with no attempt left and settles it.
   const second = createHarnessHost({ persistence })
-  const secondHarness = defineHarness({
-    name: 'repro',
-    adapter: fakeText(),
-    durability,
-  })
-  const handler = createHarnessHandler({
-    host: second,
-    harness: secondHarness,
-    openAccess: { user: { id: 'user-1' } },
-  })
-  await second.resumePending({ harnesses: [secondHarness] })
-  const snapshot = await (
-    await handler(new Request('http://harness.test/snapshot?threadId=t-1'))
-  ).json()
-  expect(snapshot).toMatchObject({ status: 'idle', activeOperations: [] })
-
-  const events = await framesUpTo(handler, snapshot.cursor)
-  const named = (name: string) =>
-    events.filter(
-      (event) => event.type === EventType.CUSTOM && event.name === name,
-    )
-  // The feed has the turn's start and its run start...
-  expect(named('harness.operation.started')).toHaveLength(1)
-  expect(events.map((event) => event.type)).toContain(EventType.RUN_STARTED)
-  // ...and the input settles failed.
-  expect(named('harness.input.settled')).toMatchObject([
-    {
-      value: {
-        inputId: 'go',
-        outcome: 'failed',
-        error: { code: 'attempts_exhausted' },
-      },
-    },
-  ])
-  // Expected: the run and the operation end too, as they do when a turn
-  // fails while it runs. Today the feed ends at harness.input.settled:
-  // no RUN_ERROR and no harness.operation.finished.
-  expect(events.map((event) => event.type)).toContain(EventType.RUN_ERROR)
-  expect(named('harness.operation.finished')).toMatchObject([
-    { value: { status: 'failed' } },
-  ])
+  const recovered = fakeText()
+  recovered.setResponses([{ text: 'Here is the rest.' }])
+  const { harness, handler, settled } = serve(second, recovered, maxAttempts)
+  await second.resumePending({ harnesses: [harness] })
+  await settled()
+  const result = await lifecycle(handler)
   await second.close()
+  return result
+}
+
+describe('the event feed of a turn a host stopped in', () => {
+  it('tells the feed which operation continues the turn when recovery runs it again (control)', async () => {
+    const { status, steps } = await stopThenRecover(2)
+    expect(status).toBe('idle')
+    // The first host's run ends in no event of its own, but the feed says a
+    // new operation continues it.
+    expect(steps).toEqual([
+      'operation.started',
+      'RUN_STARTED',
+      'operation.resumed',
+      'operation.started',
+      'RUN_STARTED',
+      'RUN_FINISHED final',
+      'input.settled completed',
+      'operation.finished completed',
+    ])
+  })
+
+  it('ends the run and the operation when recovery settles the turn', async () => {
+    const { status, steps } = await stopThenRecover(1)
+    expect(status).toBe('idle')
+    // Today: ['operation.started', 'RUN_STARTED',
+    //   'input.settled failed attempts_exhausted'].
+    expect(steps).toEqual([
+      'operation.started',
+      'RUN_STARTED',
+      'RUN_ERROR',
+      'input.settled failed attempts_exhausted',
+      'operation.finished failed',
+    ])
+  })
+})
+
+describe('the event feed of a turn that fails while it runs (control)', () => {
+  it('ends the run and the operation', async () => {
+    const host = createHarnessHost({ persistence: memoryPersistence() })
+    const failing = fakeText()
+    failing.setResponses([
+      async () => {
+        throw new Error('The model is down.')
+      },
+    ])
+    const { handler, settled } = serve(host, failing, 1)
+    await prompt(handler)
+    await settled()
+    const { status, steps } = await lifecycle(handler)
+    expect(status).toBe('idle')
+    expect(steps).toEqual([
+      'operation.started',
+      'RUN_ERROR',
+      'input.settled failed',
+      'operation.finished failed',
+    ])
+    await host.close()
+  })
 })

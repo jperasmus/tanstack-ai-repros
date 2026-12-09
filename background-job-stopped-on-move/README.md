@@ -1,6 +1,6 @@
 # background-job-stopped-on-move
 
-Feature request: [ISSUE_LINK](ISSUE_LINK)
+Feature request: [#2408](https://github.com/TanStack/ai/discussions/2408)
 
 A `bash` background job cannot outlive its host, even when it runs in a sandbox that does. The test uses a fake sandbox whose processes run until they exit or are killed, bound with `workspace.bind` and `reattach`.
 

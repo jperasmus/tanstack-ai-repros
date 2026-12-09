@@ -34,7 +34,7 @@ Each test here shows today's behaviour and passes. The linked discussion asks to
 | Folder | Discussion title | Discussion |
 | --- | --- | --- |
 | [instructions-and-skills-read-the-host](./instructions-and-skills-read-the-host) | ai-harness/ai-skills: read project instructions and skills through the workspace of workspaceTools() | [#2407](https://github.com/TanStack/ai/discussions/2407) |
-| [background-job-stopped-on-move](./background-job-stopped-on-move) | ai-harness: let a background job in a sandbox outlive its host by reattaching to it | [ISSUE_LINK](ISSUE_LINK) |
+| [background-job-stopped-on-move](./background-job-stopped-on-move) | ai-harness: let a background job in a sandbox outlive its host by reattaching to it | [#2408](https://github.com/TanStack/ai/discussions/2408) |
 
 ## License
 

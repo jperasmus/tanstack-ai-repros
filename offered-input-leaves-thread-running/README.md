@@ -4,4 +4,4 @@ A host that offered an input to the owning host reports the thread `running` in 
 
 Run it: `pnpm test offered-input-leaves-thread-running`
 
-Issue: ISSUE_LINK
+Issue: https://github.com/TanStack/ai/issues/2397

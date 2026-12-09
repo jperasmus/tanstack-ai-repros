@@ -20,7 +20,7 @@ pnpm test <folder>             # one, for example: pnpm test resolve-drops-model
 | [subscribed-client-stays-streaming-after-pause](./subscribed-client-stays-streaming-after-pause) | ai/ai-client: a subscribed ChatClient stays streaming after a run that pauses on an interrupt | [#2388](https://github.com/TanStack/ai/issues/2388) |
 | [compose-strategies-skips-forced-compaction](./compose-strategies-skips-forced-compaction) | ai-compaction: composeStrategies does nothing on the overflow retry, compactNext and background summaries | [#2390](https://github.com/TanStack/ai/issues/2390) |
 | [offered-input-leaves-thread-running](./offered-input-leaves-thread-running) | ai-harness: host.events() reports a thread running for good after an input it offered ran on the owner | [#2397](https://github.com/TanStack/ai/issues/2397) |
-| [steer-reuses-finished-run-id](./steer-reuses-finished-run-id) | ai-harness: a late-join steer runs a second run under a run id that already finished, so ChatClient drops its interrupt | ISSUE_LINK |
+| [steer-reuses-finished-run-id](./steer-reuses-finished-run-id) | ai-harness: a late-join steer streams a second run after a final RUN_FINISHED, so ChatClient drops the approval it ends on | ISSUE_LINK |
 | [handler-answers-server-fault-as-400](./handler-answers-server-fault-as-400) | ai-harness: createHarnessHandler answers a server fault as 400 with its internal error message | ISSUE_LINK |
 | [resolve-drops-model-override](./resolve-drops-model-override) | ai-harness: a resolve continues the stopped turn without its overrides.model | ISSUE_LINK |
 | [refused-client-tool-answer-kept-as-output](./refused-client-tool-answer-kept-as-output) | ai-client: a refused client tool answer stays on the tool call as its output | ISSUE_LINK |

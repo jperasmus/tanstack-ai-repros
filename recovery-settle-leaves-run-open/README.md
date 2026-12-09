@@ -4,4 +4,4 @@ When recovery settles a stopped turn with `attempts_exhausted`, the `events` fee
 
 Run it: `pnpm test recovery-settle-leaves-run-open`
 
-Issue: ISSUE_LINK
+Issue: https://github.com/TanStack/ai/issues/2402

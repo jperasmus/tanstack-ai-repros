@@ -1,6 +1,6 @@
 # background-summary-crosses-strategies
 
-Feature request: [ISSUE_LINK](ISSUE_LINK)
+Feature request: [#2409](https://github.com/TanStack/ai/discussions/2409)
 
 A summary that `withCompaction` prepares in the background is stored per thread with only its model. Another `withCompaction` with a different `strategyKey` on the same thread and store applies it as its own, and `onCompact` cannot say which thread it is about.
 

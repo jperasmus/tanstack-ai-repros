@@ -27,6 +27,14 @@ pnpm test <folder>             # one, for example: pnpm test resolve-drops-model
 | [recovery-settle-leaves-run-open](./recovery-settle-leaves-run-open) | ai-harness: a turn that recovery settles never ends its run or its operation on the event feed | [#2402](https://github.com/TanStack/ai/issues/2402) |
 | [custom-output-schema-fails-chat](./custom-output-schema-fails-chat) | ai: chat() throws on a tool outputSchema with z.custom() before any model call | [#2403](https://github.com/TanStack/ai/issues/2403) |
 
+## Feature requests
+
+Each test here shows today's behaviour and passes. The linked discussion asks to change it.
+
+| Folder | Discussion title | Discussion |
+| --- | --- | --- |
+| [instructions-and-skills-read-the-host](./instructions-and-skills-read-the-host) | ai-harness/ai-skills: read project instructions and skills through the workspace of workspaceTools() | [ISSUE_LINK](ISSUE_LINK) |
+
 ## License
 
 MIT

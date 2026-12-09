@@ -4,4 +4,4 @@ A turn sent with `overrides: { model: 'large' }` stops for an approval, and `ses
 
 Run it: `pnpm test resolve-drops-model-override`
 
-Issue: ISSUE_LINK
+Issue: https://github.com/TanStack/ai/issues/2400

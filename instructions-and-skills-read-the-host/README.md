@@ -1,6 +1,6 @@
 # instructions-and-skills-read-the-host
 
-Feature request: [ISSUE_LINK](ISSUE_LINK)
+Feature request: [#2407](https://github.com/TanStack/ai/discussions/2407)
 
 `projectInstructions()` and `skills()` read the host's file system, not the workspace that `workspaceTools()` works in. With a backend that keeps the workspace somewhere else, as a sandbox does, the file tools see the checkout, but the model gets no instructions and no skills.
 

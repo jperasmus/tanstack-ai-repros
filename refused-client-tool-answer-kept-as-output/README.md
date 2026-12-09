@@ -4,4 +4,4 @@ After the server refuses a client tool answer, or its request fails, the interru
 
 Run it: `pnpm test refused-client-tool-answer-kept-as-output`
 
-Issue: ISSUE_LINK
+Issue: https://github.com/TanStack/ai/issues/2401

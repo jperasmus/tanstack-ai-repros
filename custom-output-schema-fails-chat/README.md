@@ -4,4 +4,4 @@ A tool whose `outputSchema` has a `z.custom()` field makes `chat()` reject with 
 
 Run it: `pnpm test custom-output-schema-fails-chat`
 
-Issue: ISSUE_LINK
+Issue: https://github.com/TanStack/ai/issues/2403

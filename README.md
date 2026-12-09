@@ -25,7 +25,7 @@ pnpm test <folder>             # one, for example: pnpm test resolve-drops-model
 | [resolve-drops-model-override](./resolve-drops-model-override) | ai-harness: a resolve continues the stopped turn without its overrides.model | [#2400](https://github.com/TanStack/ai/issues/2400) |
 | [refused-client-tool-answer-kept-as-output](./refused-client-tool-answer-kept-as-output) | ai-client: a client tool answer that does not go through stays on the tool call as its output | [#2401](https://github.com/TanStack/ai/issues/2401) |
 | [recovery-settle-leaves-run-open](./recovery-settle-leaves-run-open) | ai-harness: a turn that recovery settles never ends its run or its operation on the event feed | [#2402](https://github.com/TanStack/ai/issues/2402) |
-| [custom-output-schema-fails-chat](./custom-output-schema-fails-chat) | ai: chat() throws on a tool outputSchema with z.custom() before any model call | ISSUE_LINK |
+| [custom-output-schema-fails-chat](./custom-output-schema-fails-chat) | ai: chat() throws on a tool outputSchema with z.custom() before any model call | [#2403](https://github.com/TanStack/ai/issues/2403) |
 
 ## License
 

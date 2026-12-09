@@ -23,7 +23,7 @@ pnpm test <folder>             # one, for example: pnpm test resolve-drops-model
 | [steer-reuses-finished-run-id](./steer-reuses-finished-run-id) | ai-harness: a late-join steer streams a second run after a final RUN_FINISHED, so ChatClient drops the approval it ends on | [#2398](https://github.com/TanStack/ai/issues/2398) |
 | [handler-answers-server-fault-as-400](./handler-answers-server-fault-as-400) | ai-harness: createHarnessHandler answers a server fault as 400 with its internal error message | [#2399](https://github.com/TanStack/ai/issues/2399) |
 | [resolve-drops-model-override](./resolve-drops-model-override) | ai-harness: a resolve continues the stopped turn without its overrides.model | [#2400](https://github.com/TanStack/ai/issues/2400) |
-| [refused-client-tool-answer-kept-as-output](./refused-client-tool-answer-kept-as-output) | ai-client: a refused client tool answer stays on the tool call as its output | ISSUE_LINK |
+| [refused-client-tool-answer-kept-as-output](./refused-client-tool-answer-kept-as-output) | ai-client: a client tool answer that does not go through stays on the tool call as its output | ISSUE_LINK |
 | [recovery-settle-leaves-run-open](./recovery-settle-leaves-run-open) | ai-harness: a turn that recovery settles never ends its run or its operation on the event feed | ISSUE_LINK |
 | [custom-output-schema-fails-chat](./custom-output-schema-fails-chat) | ai: chat() throws on a tool outputSchema with z.custom() before any model call | ISSUE_LINK |
 

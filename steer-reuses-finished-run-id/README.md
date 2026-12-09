@@ -4,4 +4,4 @@ A steer that waits out a turn's last model call runs as a second run after the f
 
 Run it: `pnpm test steer-reuses-finished-run-id`
 
-Issue: ISSUE_LINK
+Issue: https://github.com/TanStack/ai/issues/2398

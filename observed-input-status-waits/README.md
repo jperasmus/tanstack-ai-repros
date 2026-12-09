@@ -1,6 +1,6 @@
 # observed-input-status-waits
 
-Feature request: [ISSUE_LINK](ISSUE_LINK)
+Feature request: [#2410](https://github.com/TanStack/ai/discussions/2410)
 
 On a host that has not opened a thread, `host.observe(...).settled({ inputId })` is the only read of how an input ended, and it waits. With a signal that already aborted it does not wait, but it then gives the same answer for an input that still runs and for an id that was never sent.
 

@@ -1,6 +1,6 @@
 # ai-client: a refused client tool answer stays on the tool call as its output
 
-After the server refuses a client tool answer, the interrupt is open again (`error`, `canResolve: true`), but the tool-call part still holds the refused answer as its `output`.
+After the server refuses a client tool answer, or its request fails, the interrupt is open again (`error`, `canResolve: true`), but the tool-call part still holds the answer as its `output`. An approval whose request fails goes back to `approval-requested` (control).
 
 Run it: `pnpm test refused-client-tool-answer-kept-as-output`
 

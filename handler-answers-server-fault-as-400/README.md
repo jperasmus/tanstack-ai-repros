@@ -4,4 +4,4 @@ A log store that fails to connect makes `POST /control` answer `400` with the st
 
 Run it: `pnpm test handler-answers-server-fault-as-400`
 
-Issue: ISSUE_LINK
+Issue: https://github.com/TanStack/ai/issues/2399

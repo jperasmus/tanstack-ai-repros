@@ -1,6 +1,6 @@
 # transcription-no-per-call-fetch
 
-Feature request: [ISSUE_LINK](ISSUE_LINK)
+Feature request: [#2440](https://github.com/TanStack/ai/discussions/2440)
 
 `chat()` takes a `wrapFetch` per call, so one request can carry its own headers. `generateTranscription()` has no such option: headers live only on the adapter, which is shared by every call.
 

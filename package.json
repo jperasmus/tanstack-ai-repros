@@ -14,6 +14,7 @@
     "@tanstack/ai-client": "1.4.0",
     "@tanstack/ai-compaction": "1.1.0",
     "@tanstack/ai-harness": "0.6.2",
+    "@tanstack/ai-openai": "1.2.1",
     "@tanstack/ai-persistence": "1.2.0",
     "@tanstack/ai-skills": "1.0.7",
     "zod": "4.6.7"

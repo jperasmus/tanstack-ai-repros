@@ -1,6 +1,6 @@
 # workspace-tools-no-default-cwd
 
-Feature request: [ISSUE_LINK](ISSUE_LINK)
+Feature request: [#2439](https://github.com/TanStack/ai/discussions/2439)
 
 The working folder of `workspaceTools()` comes only from each thread's `cwd` setting. There is no default, so a harness that should start in a subfolder has to store the setting in every thread.
 

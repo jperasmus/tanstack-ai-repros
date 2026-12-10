@@ -37,6 +37,7 @@ Each test here shows today's behaviour and passes. The linked discussion asks to
 | [background-job-stopped-on-move](./background-job-stopped-on-move) | ai-harness: let a background job in a sandbox outlive its host by reattaching to it | [#2408](https://github.com/TanStack/ai/discussions/2408) |
 | [background-summary-crosses-strategies](./background-summary-crosses-strategies) | ai-compaction: give prepared summaries, records and onCompact the strategy key and the thread | [#2409](https://github.com/TanStack/ai/discussions/2409) |
 | [observed-input-status-waits](./observed-input-status-waits) | ai-harness: a non-waiting read of an input's status on an observed session | [#2410](https://github.com/TanStack/ai/discussions/2410) |
+| [queued-follow-ups-run-separately](./queued-follow-ups-run-separately) | ai-harness: an option to run the queued follow-ups together in the next turn | (pending) |
 | [workspace-tools-no-default-cwd](./workspace-tools-no-default-cwd) | ai-harness: a default working folder for workspaceTools() | [#2439](https://github.com/TanStack/ai/discussions/2439) |
 | [transcription-no-per-call-fetch](./transcription-no-per-call-fetch) | ai: a per-call wrapFetch for generateTranscription(), like chat() | [#2440](https://github.com/TanStack/ai/discussions/2440) |
 

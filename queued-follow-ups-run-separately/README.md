@@ -1,6 +1,6 @@
 # queued-follow-ups-run-separately
 
-Feature request: (link added once posted)
+Feature request: [#2441](https://github.com/TanStack/ai/discussions/2441)
 
 Follow-ups sent while a turn runs each run a turn of their own once it ends. There is no option to run the queued follow-ups together in the next turn.
 

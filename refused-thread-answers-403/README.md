@@ -1,6 +1,6 @@
 # refused-thread-answers-403
 
-Feature request: (link added once posted)
+Feature request: [#2453](https://github.com/TanStack/ai/discussions/2453)
 
 With host `access`, `createHarnessHandler` answers a thread the caller may not reach with 403, and a thread that does not exist with 404. Any signed-in user can tell from the status whether a thread id exists.
 

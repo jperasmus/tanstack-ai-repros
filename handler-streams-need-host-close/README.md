@@ -1,6 +1,6 @@
 # handler-streams-need-host-close
 
-Feature request: (link added once posted)
+Feature request: [#2452](https://github.com/TanStack/ai/discussions/2452)
 
 The SSE streams of `createHarnessHandler` end only when the client cancels the body or when `host.close()` stops them. They do not follow the request's signal, and the handler takes no signal of its own, so a server cannot end its open streams while it keeps the host running.
 
